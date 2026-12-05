@@ -65,3 +65,33 @@
 .pony-choice.selected .pony-art{transform:translateY(-3px)}
 .next-race-btn{display:block;margin:16px auto 3px;min-width:190px;box-shadow:0 5px 12px #1e4a3c22}
 @media(max-width:720px){.pony-choice{min-height:96px}.pony-art{max-width:100px;height:62px}.lane-pony .pony-art{width:46px;height:38px}}
+
+
+/* Cinematic race phases and winner ceremony */
+.start-gate{z-index:6;transform-origin:left center;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.track.race-starting .start-gate{transform:scaleX(1.8);filter:drop-shadow(0 0 8px #fff7)}
+.track.gate-open .start-gate{transform:translateX(-42px) scaleX(.12);opacity:.18}
+.track.camera-backstretch .track-world{animation:backstretch-pan 2.2s ease-in-out infinite alternate}
+.track.camera-final .track-world{transform:scale(1.08);transform-origin:78% 55%;transition:transform 1.2s ease}
+.track.camera-final .track-surface{background:linear-gradient(180deg,#d6a16e,#b77c4d 45%,#a76a42)}
+.track.camera-final .lane-pony.sprinting .pony-art{animation:pony-run .16s ease-in-out infinite alternate}
+.track.race-active .lane-pony.gallop .pony-art{animation:pony-run .23s ease-in-out infinite alternate;transform-origin:50% 85%}
+.track.race-active .lane-pony .pony-dust{animation:dust .45s ease-out infinite}
+.track.camera-finish .track-world{transform:scale(1.12);transform-origin:82% 55%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.track.camera-finish .lane-pony.winner{z-index:9;filter:drop-shadow(0 0 12px #fff4a8) drop-shadow(0 7px 4px #38251f77)}
+.podium-celebration{position:relative;overflow:hidden;margin:4px 0 18px;padding:17px 12px 0;border-radius:15px;background:radial-gradient(circle at 50% 0%,#fff4c5,#f7f5e9 62%,#e7efdf);text-align:center}
+.podium-confetti{color:#d5a84b;font-size:22px;letter-spacing:8px;animation:confetti-float 1.8s ease-in-out infinite alternate}
+.podium-title{font:16px Jua;letter-spacing:2px;color:#916b2b;margin:5px 0 2px}
+.podium-steps{height:170px;display:flex;align-items:flex-end;justify-content:center;gap:8px;max-width:420px;margin:0 auto}
+.podium-place{width:31%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:12px 12px 0 0;padding:7px 4px 0;color:#5a4b35;position:relative}
+.podium-place.first{height:145px;background:linear-gradient(#f8dc83,#e8bd53);z-index:2;box-shadow:0 0 22px #eacb7255}
+.podium-place.second{height:112px;background:linear-gradient(#e5e9e6,#b9c7c0)}
+.podium-place.third{height:91px;background:linear-gradient(#e9bd91,#c98e5e)}
+.podium-pony{height:60px;width:100%;display:flex;justify-content:center;align-items:center}
+.podium-pony .pony-art{width:92px;height:62px;animation:podium-bounce .7s ease-in-out infinite alternate}
+.podium-place b{font:14px Jua}.podium-place small{font-size:12px;margin:2px 0 0}.podium-place strong{font:32px Jua;line-height:1.2;color:#fff;text-shadow:0 2px 3px #76572d55}
+@keyframes pony-run{from{transform:translateY(-2px) rotate(-4deg) scaleX(1.02)}to{transform:translateY(3px) rotate(4deg) scaleX(.96)}}
+@keyframes backstretch-pan{from{transform:translateX(0) scale(1)}to{transform:translateX(-1.8%) scale(1.015)}}
+@keyframes podium-bounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes confetti-float{from{transform:translateY(0);opacity:.7}to{transform:translateY(-5px);opacity:1}}
+@media(max-width:720px){.podium-steps{height:150px;gap:5px}.podium-place.first{height:130px}.podium-place.second{height:101px}.podium-place.third{height:83px}.podium-pony .pony-art{width:72px;height:52px}.podium-title{font-size:14px}}
