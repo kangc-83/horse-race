@@ -54,3 +54,14 @@
 @keyframes overlay-in{from{opacity:0}to{opacity:1}}
 @keyframes camera-pan{0%{transform:translateX(0)}40%{transform:translateX(-2%)}100%{transform:translateX(0)}}
 @media(max-width:720px){.track{height:430px;min-height:430px}.track-sky{height:120px}.track-world{top:116px}.grandstand{font-size:9px;letter-spacing:1px}.lane-pony{font-size:27px}.lane-pony.winner{font-size:35px}.trackside{font-size:18px}.race-camera-label{font-size:9px}}
+
+
+/* Custom pony character cards and replay action */
+.pony-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:104px}
+.pony-art{display:block;width:100%;max-width:112px;height:67px;overflow:visible}
+.lane-pony .pony-art{width:54px;height:43px;filter:drop-shadow(0 4px 2px #38251f44)}
+.lane-pony{top:-8px;width:60px;height:44px}
+.lane-pony .pony-dust{left:0;bottom:3px}
+.pony-choice.selected .pony-art{transform:translateY(-3px)}
+.next-race-btn{display:block;margin:16px auto 3px;min-width:190px;box-shadow:0 5px 12px #1e4a3c22}
+@media(max-width:720px){.pony-choice{min-height:96px}.pony-art{max-width:100px;height:62px}.lane-pony .pony-art{width:46px;height:38px}}
