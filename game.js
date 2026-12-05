@@ -18,29 +18,41 @@ async function startRace(){
  if(!betPlaced){toast("먼저 포니를 선택하고 배팅해 주세요.");return}
  if(racing||hasRun)return;
  racing=true;hasRun=true;$("bet-panel").classList.add("hidden");$("host-controls").classList.add("hidden");
- $("results").classList.add("hidden");$("results").innerHTML="";$("track").classList.remove("race-winner","camera-finish");$("track").classList.add("race-active");
- $("race-message").textContent="출발선으로! 기수들이 자세를 잡습니다.";$("race-title").textContent="출발 준비";
- ponies.forEach((p,i)=>{const el=$("runner-"+i);el.style.left="0%";el.classList.remove("winner","sprinting");el.classList.remove("gallop")});
- await countdown();
- $("race-title").textContent="두근두근 대질주";$("race-message").textContent="출발! 포니들이 힘차게 달려 나갑니다!";$("room-status").textContent="경주 진행 중";
- ponies.forEach((p,i)=>$("runner-"+i).classList.add("gallop"));
- const positions=ponies.map(()=>0),speeds=ponies.map(()=>0.72+Math.random()*0.55),surges=ponies.map(()=>Math.random()*0.35),start=performance.now();
- let lastMessage=0;
+ $("results").classList.add("hidden");$("results").innerHTML="";
+ $("track").classList.remove("race-winner","camera-finish","camera-mid","camera-backstretch","camera-final","gate-open");
+ $("track").classList.add("race-active","race-starting");
+ $("race-message").textContent="출발 게이트에 입장합니다. 기수들이 출발 자세를 잡습니다.";
+ $("race-title").textContent="출발 준비";$("room-status").textContent="출발 준비 중";
+ ponies.forEach((p,i)=>{const el=$("runner-"+i);el.style.left="0%";el.classList.remove("winner","sprinting","gallop")});
+ setCamera(null,"START GATE · READY");await countdown();
+ $("track").classList.remove("race-starting");$("track").classList.add("gate-open");
+ $("race-title").textContent="출발!";$("race-message").textContent="게이트가 열렸습니다! 포니들이 일제히 뛰쳐나갑니다!";
+ $("room-status").textContent="경주 진행 중";ponies.forEach((p,i)=>$("runner-"+i).classList.add("gallop"));
+ const duration=38000,start=performance.now(),base=ponies.map(()=>.94+Math.random()*.12),phase=ponies.map(()=>Math.random()*Math.PI*2),surgeAt=ponies.map(()=>9000+Math.random()*19000);
+ let cameraPhase=-1,lastCall=-1;
  const frame=now=>{
-  const elapsed=now-start;
-  positions.forEach((v,i)=>{
-   const lateBoost=elapsed>6500?1+surges[i]:1;
-   const wobble=0.88+Math.sin(elapsed/380+i*1.7)*0.10+Math.random()*0.10;
-   positions[i]=Math.min(1.03,v+(speeds[i]*lateBoost*wobble/100));
-   const el=$("runner-"+i);if(el)el.style.left=(Math.min(positions[i],1)*78)+"%";
+  const elapsed=Math.min(now-start,duration),t=elapsed/duration;
+  const positions=ponies.map((p,i)=>{
+   const wave=.012*Math.sin(t*8+phase[i])+.006*Math.sin(t*19+phase[i]*2);
+   const surge=elapsed>surgeAt[i]&&elapsed<surgeAt[i]+4200?.012:0;
+   const finalBoost=elapsed>28500?.012*Math.max(0,(t-.75))*4:0;
+   return Math.max(0,Math.min(1,t*base[i]+wave*t+surge+finalBoost));
   });
-  const leader=Math.max(...positions);
-  if(elapsed>2200&&elapsed<6500&&Math.floor(elapsed/1600)!==lastMessage){lastMessage=Math.floor(elapsed/1600);$("race-message").textContent=lastMessage%2?"중반 승부! 순위가 요동칩니다!":"선두 그룹이 치열하게 맞붙습니다!"}
-  if(elapsed>3300&&elapsed<7200&&Math.floor(elapsed/3300)===1){setCamera("camera-mid","CHASE CAM · FRONT RUNNERS");$("track").classList.add("camera-mid")}
-  if(leader>=1||elapsed>14000){
-   positions.forEach((v,i)=>{if(v<0.91)positions[i]=0.91+Math.random()*0.035});
-   finishRace(positions);return;
+  positions.forEach((v,i)=>{const el=$("runner-"+i);if(!el)return;el.style.left=(Math.min(v,1)*78)+"%";if(elapsed>28500&&i%3===Math.floor(elapsed/1100)%3)el.classList.add("sprinting");else el.classList.remove("sprinting")});
+  const shot=elapsed<4500?0:elapsed<12500?1:elapsed<22500?2:elapsed<31000?3:4;
+  if(shot!==cameraPhase){
+   cameraPhase=shot;
+   const labels=[["START GATE · BREAK","출발! 초반부터 치열한 선두 다툼입니다."],["TRACK SIDE · PACK","포니들이 무리를 이루며 첫 코너를 통과합니다."],["BACKSTRETCH · CHASE CAM","중반 승부! 선두권을 향한 추격이 시작됩니다."],["FINAL TURN · CLOSE UP","마지막 코너! 바깥쪽 포니들이 속도를 올립니다."],["HOME STRAIGHT · SPRINT","결승 직선주로! 마지막 스퍼트입니다!"]];
+   $("camera-label").textContent=labels[shot][0];$("race-message").textContent=labels[shot][1];
+   $("track").classList.remove("camera-mid","camera-backstretch","camera-final");
+   if(shot===2)$("track").classList.add("camera-backstretch");
+   if(shot===3)$("track").classList.add("camera-mid");
+   if(shot===4){$("track").classList.add("camera-final");ponies.forEach((p,i)=>$("runner-"+i).classList.add("sprinting"))}
+   $("race-title").textContent=["출발!","초반 레이스","중반 추격전","마지막 코너","결승 직선주로"][shot];
   }
+  const call=Math.floor(elapsed/7000);
+  if(call!==lastCall){lastCall=call;const leader=positions.indexOf(Math.max(...positions));$("room-status").textContent="경주 진행 중 · 선두 "+ponies[leader].name}
+  if(elapsed>=duration){finishRace(positions);return}
   requestAnimationFrame(frame);
  };
  requestAnimationFrame(frame);
