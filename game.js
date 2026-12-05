@@ -73,10 +73,10 @@ function finishRace(positions){
 }
 $("create-room").addEventListener("click",()=>showRoom(String(Math.floor(100000+Math.random()*900000))));
 $("join-toggle").addEventListener("click",()=>$("join-form").classList.toggle("hidden"));
-$("join-form").addEventListener("submit",e=>{e.preventDefault();const code=$("room-code-input").value.trim();if(!/^\\d{6}$/.test(code)){toast("6자리 숫자 코드를 입력해 주세요.");return}showRoom(code);toast("방 화면을 열었습니다. 현재는 로컬 미리보기 모드입니다.")});
+$("join-form").addEventListener("submit",e=>{e.preventDefault();const code=$("room-code-input").value.trim();if(!/^\d{6}$/.test(code)){toast("6자리 숫자 코드를 입력해 주세요.");return}showRoom(code);toast("방 화면을 열었습니다. 현재는 로컬 미리보기 모드입니다.")});
 $("leave-room").addEventListener("click",()=>{$("room").classList.add("hidden");$("lobby").classList.remove("hidden");history.replaceState({}, "",location.pathname)});
 $("copy-code").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(roomCode);toast("초대 코드를 복사했습니다.")}catch(e){toast("초대 코드: "+roomCode)}});
 $("place-bet").addEventListener("click",()=>{if(selected===null){toast("먼저 포니를 선택해 주세요.");return}const amount=Math.floor(Number($("bet-amount").value));if(!Number.isFinite(amount)||amount<1||amount>wallet){toast("배팅 코인을 확인해 주세요.");return}wallet-=amount;saveWallet();$("bet-amount").max=wallet;betPlaced=true;$("place-bet").disabled=true;$("place-bet").textContent="배팅 완료";$("bet-note").textContent=ponies[selected].name+" 포니에 "+amount+" 코인을 배팅했습니다.";$("host-controls").classList.remove("hidden");$("room-status").textContent="경주 시작 준비 완료";toast("배팅이 확정되었습니다.")});
 $("start-race").addEventListener("click",startRace);
 $("bet-amount").addEventListener("change",()=>{$("bet-amount").value=Math.max(1,Math.min(wallet,Math.floor(Number($("bet-amount").value)||1)))});
-saveWallet();const requested=new URLSearchParams(location.search).get("room");if(requested&&/^\\d{6}$/.test(requested))showRoom(requested);
+saveWallet();const requested=new URLSearchParams(location.search).get("room");if(requested&&/^\d{6}$/.test(requested))showRoom(requested);
