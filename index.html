@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c27">
+  <title>포니 레이스 클럽</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">♞</span><span>포니 레이스 클럽<small>PONY RACE CLUB</small></span></a>
+      <div class="wallet"><span>내 보유 코인</span><strong>🪙 <b id="wallet">50</b></strong></div>
+    </header>
+
+    <section id="lobby" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">FRIENDS · PONIES · RACE</span>
+          <h1>오늘의 우승 포니는<br><em>누구일까요?</em></h1>
+          <p>친구들과 방을 만들고, 포니에게 코인을 걸어보세요.</p>
+          <div class="hero-actions">
+            <button class="btn primary" id="create-room">새 경주방 만들기</button>
+            <button class="btn ghost" id="join-toggle">초대 코드로 참가</button>
+          </div>
+          <form id="join-form" class="join-form hidden">
+            <input id="room-code-input" inputmode="numeric" maxlength="6" placeholder="6자리 초대 코드" aria-label="초대 코드">
+            <button class="btn primary" type="submit">참가하기</button>
+          </form>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="hero-pony">🐴</div><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+      </div>
+      <div class="howto">
+        <div><span>01</span><b>방 만들기</b><p>친구에게 6자리 코드를 공유해요.</p></div>
+        <div><span>02</span><b>포니 선택 & 배팅</b><p>우승할 것 같은 포니와 코인을 정해요.</p></div>
+        <div><span>03</span><b>함께 레이스!</b><p>실시간 경주를 보고 결과를 확인해요.</p></div>
+      </div>
+      <p class="disclaimer">게임 내 코인은 가상 포인트이며 현금 가치가 없습니다.</p>
+    </section>
+
+    <section id="room" class="screen hidden">
+      <div class="room-heading">
+        <div><span class="eyebrow">PRIVATE RACE ROOM</span><h2>친구들과 함께 달려요</h2></div>
+        <button class="btn small ghost" id="leave-room">로비로</button>
+      </div>
+      <div class="room-code-panel"><div><span>친구 초대 코드</span><strong id="room-code">------</strong></div><button id="copy-code" class="btn small light">코드 복사</button></div>
+      <div class="room-meta"><span id="player-count">참가자 1명</span><span id="room-status">참가자를 기다리는 중</span></div>
+      <div class="players" id="players"></div>
+
+      <div class="race-card">
+        <div class="race-card-head"><div><span class="eyebrow">THE STARTING LINE</span><h3 id="race-title">오늘의 레이스</h3></div><span class="track-pill">🏁 1000m</span></div>
+        <div id="track" class="track">
+          <div class="grandstand">🏟️　🏳️　🏟️　🏳️　🏟️　🏟️</div>
+          <div class="track-lanes" id="track-lanes"></div>
+          <div class="finish-line"><span>FINISH</span></div>
+        </div>
+        <div id="race-message" class="race-message">참가자들이 포니를 선택하고 배팅하면 경주가 시작됩니다.</div>
+        <div id="results" class="results hidden"></div>
+      </div>
+
+      <div class="bet-panel" id="bet-panel">
+        <div class="panel-heading"><div><span class="eyebrow">MAKE YOUR BET</span><h3>우승 포니 선택</h3></div><span class="coin-label">🪙 보유 <b id="bet-wallet">50</b></span></div>
+        <div id="pony-grid" class="pony-grid"></div>
+        <div class="bet-controls"><label for="bet-amount">배팅 코인</label><input id="bet-amount" type="number" min="1" max="50" value="10"><button id="place-bet" class="btn primary">배팅 확정</button></div>
+        <p class="small-note" id="bet-note">배팅을 확정하면 레이스 참가 준비가 완료됩니다.</p>
+      </div>
+      <div class="host-controls hidden" id="host-controls"><button id="start-race" class="btn primary">경주 시작하기</button></div>
+    </section>
+    <footer>© PONY RACE CLUB <span>친구끼리 즐기는 가상 코인 레이스</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./game.js"></script>
+</body>
+</html>
