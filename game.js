@@ -59,7 +59,7 @@ async function startRace(){
 }
 function prepareNextRace(){if(racing)return;selected=null;betPlaced=false;hasRun=false;$("track").classList.remove("race-active","race-winner","camera-mid","camera-finish");setCamera(null,"TRACK VIEW · 1000M");$("race-title").textContent="오늘의 레이스";$("race-message").textContent="새로운 경기가 준비되었습니다. 포니를 선택하고 배팅해 주세요.";$("room-status").textContent="다음 경기 배팅 대기";$("results").classList.add("hidden");$("results").innerHTML="";$("bet-panel").classList.remove("hidden");$("host-controls").classList.add("hidden");$("place-bet").disabled=false;$("place-bet").textContent="배팅 확정";$("bet-amount").value=Math.min(10,Math.max(1,wallet));$("bet-amount").max=wallet;$("bet-note").textContent="새 경기를 위한 포니를 선택해 주세요.";renderPonyGrid();renderLanes();saveWallet();toast("다음 경기가 준비됐습니다!");}
 function finishRace(positions){
- racing=false;$("track").classList.remove("race-active","camera-mid");$("track").classList.add("camera-finish","race-winner");
+ racing=false;$("track").classList.remove("race-active","camera-mid","camera-backstretch","camera-final");$("track").classList.add("camera-finish","race-winner");
  setCamera("camera-finish","PHOTO FINISH · WINNER!");
  const order=ponies.map((p,i)=>({p,i,score:positions[i]})).sort((a,b)=>b.score-a.score);
  const winner=order[0].i;$("runner-"+winner).classList.add("winner");$("runner-"+winner).classList.remove("gallop");
