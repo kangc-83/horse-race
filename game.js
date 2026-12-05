@@ -34,8 +34,8 @@ async function startRace(){
   const elapsed=Math.min(now-start,duration),t=elapsed/duration;
   const positions=ponies.map((p,i)=>{
    const wave=.012*Math.sin(t*8+phase[i])+.006*Math.sin(t*19+phase[i]*2);
-   const surge=elapsed>surgeAt[i]&&elapsed<surgeAt[i]+4200?.012:0;
-   const finalBoost=elapsed>28500?.012*Math.max(0,(t-.75))*4:0;
+   const surge=elapsed>surgeAt[i]&&elapsed<surgeAt[i]+4200?0.012:0;
+   const finalBoost=elapsed>28500?0.012*Math.max(0,(t-.75))*4:0;
    return Math.max(0,Math.min(1,t*base[i]+wave*t+surge+finalBoost));
   });
   positions.forEach((v,i)=>{const el=$("runner-"+i);if(!el)return;el.style.left=(Math.min(v,1)*78)+"%";if(elapsed>28500&&i%3===Math.floor(elapsed/1100)%3)el.classList.add("sprinting");else el.classList.remove("sprinting")});
