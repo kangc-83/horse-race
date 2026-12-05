@@ -13,7 +13,6 @@
       <a class="brand" href="./"><span class="brand-mark">♞</span><span>포니 레이스 클럽<small>PONY RACE CLUB</small></span></a>
       <div class="wallet"><span>내 보유 코인</span><strong>🪙 <b id="wallet">50</b></strong></div>
     </header>
-
     <section id="lobby" class="screen">
       <div class="hero">
         <div class="hero-copy">
@@ -38,7 +37,6 @@
       </div>
       <p class="disclaimer">게임 내 코인은 가상 포인트이며 현금 가치가 없습니다.</p>
     </section>
-
     <section id="room" class="screen hidden">
       <div class="room-heading">
         <div><span class="eyebrow">PRIVATE RACE ROOM</span><h2>친구들과 함께 달려요</h2></div>
@@ -47,18 +45,23 @@
       <div class="room-code-panel"><div><span>친구 초대 코드</span><strong id="room-code">------</strong></div><button id="copy-code" class="btn small light">코드 복사</button></div>
       <div class="room-meta"><span id="player-count">참가자 1명</span><span id="room-status">참가자를 기다리는 중</span></div>
       <div class="players" id="players"></div>
-
       <div class="race-card">
-        <div class="race-card-head"><div><span class="eyebrow">THE STARTING LINE</span><h3 id="race-title">오늘의 레이스</h3></div><span class="track-pill">🏁 1000m</span></div>
+        <div class="race-card-head"><div><span class="eyebrow">THE GRAND RACE</span><h3 id="race-title">오늘의 레이스</h3></div><span class="track-pill">🏁 1000m · TURF</span></div>
         <div id="track" class="track">
-          <div class="grandstand">🏟️　🏳️　🏟️　🏳️　🏟️　🏟️</div>
-          <div class="track-lanes" id="track-lanes"></div>
-          <div class="finish-line"><span>FINISH</span></div>
+          <div class="track-sky"><span class="sky-sun"></span><span class="cloud cloud-a">☁</span><span class="cloud cloud-b">☁</span><div class="crowd crowd-back">▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴</div><div class="grandstand">🏟️ PONY PARK GRANDSTAND 🏟️</div></div>
+          <div class="track-world">
+            <div class="far-rail"></div>
+            <div class="track-surface"><div class="track-inner"></div><div class="track-lanes" id="track-lanes"></div><div class="near-rail"></div></div>
+            <div class="trackside"><span>🌳</span><span>🌼</span><span>🌳</span><span>🌼</span><span>🌳</span></div>
+            <div class="finish-line"><span>FINISH</span></div>
+            <div class="start-gate">START</div>
+          </div>
+          <div class="race-overlay" id="race-overlay"><div class="countdown-number" id="countdown-number">3</div><span id="countdown-label">RIDERS READY?</span></div>
+          <div class="race-camera-label" id="camera-label">TRACK VIEW · 1000M</div>
         </div>
         <div id="race-message" class="race-message">참가자들이 포니를 선택하고 배팅하면 경주가 시작됩니다.</div>
         <div id="results" class="results hidden"></div>
       </div>
-
       <div class="bet-panel" id="bet-panel">
         <div class="panel-heading"><div><span class="eyebrow">MAKE YOUR BET</span><h3>우승 포니 선택</h3></div><span class="coin-label">🪙 보유 <b id="bet-wallet">50</b></span></div>
         <div id="pony-grid" class="pony-grid"></div>
